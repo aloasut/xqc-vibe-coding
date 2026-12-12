@@ -1,0 +1,66 @@
+# xQc’s vibe-coding style: what the files actually show
+
+Start with the [xQc-isms glossary](XQC-ISMS.md), [source transcript index](Transcripts/README.md), [playbook](PLAYBOOK.md), [prompt templates](PROMPTS.md), or [agent skill](SKILL.md). This is an unofficial study of xQc’s public streams. The machine transcripts may mishear words or mix speakers and include stream audio such as chat, guests and media playback. No video or audio files are included.
+
+## Verdict
+
+xQc is strongest as a **live creative director**. He gives the agent a picture of the experience, picks what he wants to see next, and uses the artifact to sharpen his brief. His spoken language is improvised, but his best requests have surprisingly concrete boundaries. He is less consistent about protecting those boundaries and sequencing parallel work.[2][4]
+
+The evidence supports copying the feedback loop, not treating the streams as a model of engineering hygiene.[1][2][3]
+
+## How the style works
+
+### 1. He speaks to the agent as a collaborator, not a form
+
+In the first coding cut around 00:14:16, he explains why he is introducing the idea before supplying a reference: he wants it to feel like talking to a team. His delivery repeatedly moves from a conversational reset, to an analogy, to a directive. As a technique, the useful part is the shift from exploratory talk to an unmistakable instruction, not the filler, insults, or shouted emphasis.[1]
+
+### 2. The analogy describes the destination; the exclusions define the assignment
+
+At 00:25:37 in the first cut, he pitches an extraction shooter in a lively city, but asks to focus only on the map. The next cues specify terrain, roads, bridges and rough buildings while ruling out loot and elaborate locations. At 00:50:05 he explicitly pushes back when mechanics are suggested. This is the clearest counterexample to the idea that his entire method is “tell AI to make a game.” What makes the request usable is the distinction between the whole game and this pass.[1]
+
+### 3. Screenshots are annotated instructions, not just inspiration
+
+At 01:18:24 in the next cut, he explains what the colors in the intended screenshot represent: grass, waterline, the middle play area and player plots. He asks for land geometry to judge scale before implementing the interactions. At 01:57:13 he cuts cosmetic work again and asks for simpler shapes so he can judge scale. His most effective reference prompts tell the agent what each part means and what it should not implement yet.[2]
+
+### 4. He describes mechanics as things a person does
+
+At 01:08:45, the garden defense brief unfolds in order: take a plant from garage storage, place it, harvest income or defend the plot, and spend the proceeds on upgrades. There are separate slots and a one-plant carrying limit. This is more useful than a list of systems because it explains how they connect. The same passage also shows the weakness: he first defers waves, then at 01:10:38 adds them and subsequently asks for balancing. The scope boundary can disappear inside a single dictation.[2]
+
+### 5. He uses the build to find the next prompt
+
+At 01:34:21, a playtest exposes a practical problem: the active house is not obviously the one where he spawns. By 01:36:29 his requested behavior is clearer: a second player should also be able to play from their own spawn, and all houses should work in the team test. In the Dec 10 mirror, 05:21:00, he likes the sides of a map but wants a road instead of the center runway, because the center is where players drive and collect crates. These are effective revisions because they name a situation, what should change and, in the road example, why. They are evidence of requested behavior, not proof it shipped.[2][3]
+
+### 6. “Swarm” is shorthand for worker delegation, not a magic prompt
+
+In the 52-second X clip, he describes what “swarm” means in his Claude workflow, explicitly maps the phrase to subagents for the new assistant, then asks if it understood. This tells us he builds a conversational vocabulary across tools. It does not tell us what private Claude instructions exist, how many workers he uses, how tasks are assigned, whether Codex launched workers, or whether the rule persisted. The screen notes and audible transcript are separate; an overlay is not proof of a typed prompt.[5]
+
+The Dec 9 full replay adds an important corrective: around 04:30:57–04:31:46 he talks through work that depends on resizing the island and asks one worker not to occupy the editor playtest while the forest team is using it. Around 06:48:37 he describes separate test instances to avoid waiting on the same editor. The lesson is to identify dependencies and shared test resources before dispatching workers. More workers do not remove a serial dependency; they can make it worse.[4]
+
+## Strengths and failure modes
+
+- **Strong product sense:** He can move from feel to constraints (layout, spawn, carrying capacity, vehicle paths) and rejects work that looks polished but does not answer the question he is testing.[1][2][3]
+- **Fast feedback:** He can formulate a better requirement after walking through the output with another player. A short prompt grounded in that observation is better than a long speculative spec for a reversible prototype.[2]
+- **Unstable scope:** He sets strong exclusions, then sometimes changes direction or gives the same pass more systems. Make changes to scope explicit so the agent knows what to finish, what to defer, and what is no longer wanted.[1][2]
+- **Coordination and cost are not verified:** The sources show him talking about token usage and test contention, not actual invoices, task traces, performance measurements, or comparative success rates. Caps, ownership, and an integrated test are safeguards to add, not rules he is proven to follow.[2][4][5]
+- **The corpus has limits:** Two full-styled Dec 10 files are simulcast mirrors; edits repeat parts of stream footage and are not independent confirmation. The X clip is an excerpt with no verified parent timestamp. Captions can confuse streamer, chat/TTS and assistant, and they omit material never spoken. None of these files establishes code quality, security, or production readiness.
+
+## What each Markdown file is for
+
+- `Transcripts/` is the **evidence layer**: timestamped speech plus, for the X clip, separate OCR notes. Use it to check concrete claims. Not a recovered prompt log, a speaker-certified transcript, or proof an agent executed an action.
+- [PLAYBOOK](PLAYBOOK.md) is the **interpretation layer**: patterns and timestamped examples with practical recommendations. It deliberately separates “he asked” from “we verified.”
+- [PROMPTS](PROMPTS.md) is the **application layer**: paste-ready adaptations for a first build, a sketch, a repro, scope rollback, delegation, and moving shorthand across models. The two-client checks are adaptations, not xQc quotes.
+- [SKILL](SKILL.md) is the **agent-behavior layer**: it turns a rough request into a bounded task with a stop condition and a real test. Its spending, permissions, ownership, and verification rules are improvements on the stream workflow. They are not proof he used those rules.
+
+## What I would actually use
+
+> Here’s the experience: [one analogy and the specific quality to borrow]. This pass, lock in on [one visible outcome]. Keep [the part that works]. Leave [later systems] alone. I should be able to [sequence of actions] and see [observable result]. Run that check and show what happened. If I say “swarm,” split only the parts with independent ownership, then run one combined check. Otherwise, do it in order.
+
+For a correction: **“I did X. It did Y. I wanted Z. Keep A. Fix only B. Show me the rerun.”** The useful trick is not sounding like xQc. It is giving a coding agent a product judgment it can act on, then replacing impressions with a test.
+
+## Sources
+
+[1] https://www.youtube.com/watch?v=tYfRXRhD23I
+[2] https://www.youtube.com/watch?v=atwowo-Nebg
+[3] https://www.youtube.com/watch?v=DZVgSbvWzcA
+[4] https://www.twitch.tv/videos/2954257006
+[5] https://x.com/alexmichael/status/2131635631868825607

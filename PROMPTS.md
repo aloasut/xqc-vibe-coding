@@ -1,0 +1,57 @@
+# xQc-inspired vibe-coding prompts
+
+These are original, reusable prompts adapted from the working patterns in [PLAYBOOK](PLAYBOOK.md). They are not recovered private prompts or exact quotations. Use them with your own assets and goals.
+
+## 1. Start a vertical slice
+
+```text
+Okay, here's the game: [one sentence]. Think [reference] for [specific feel], not a clone. The player starts at [state], does [action], gets [result], then uses that result to [next action].
+
+But for this pass, lock in on [one slice]. Leave [out-of-scope systems] alone. Placeholder assets are fine. I should be able to [three observable steps] and see [specific result].
+
+Inspect what's already there. Then build the smallest working version and run that exact flow. Tell me what you changed and what you actually confirmed. If you can't run it, give me the precise repro steps and say it's untested.
+```
+
+## 2. Block out a map from a screenshot
+
+```text
+Look at the sketch we're working from. [Color A] means [zone]; [color B] means [zone]; [marker] is [spawn/entrance]. [Route] connects [A] to [B]. First get the scale, landmarks, and traversal right. Keep [specific existing routes/spawn] intact. No decorative assets, quests, or economy yet.
+
+I should be able to spawn at [start], reach [destination] in about [time], and tell where to go with no UI. Test that in the editor and note the actual travel time. Stop after the blockout.
+```
+
+## 3. Turn a playtest complaint into a fix
+
+```text
+Hold up. In [mode], I spawn at [location] and do [steps]. It currently [actual result]. I want [expected result]. Treat [what should stay the same] as fixed. No new features in this pass.
+
+Reproduce it, fix the smallest thing that explains it, and run the same test again. If this involves two players, verify it with two clients and report what each client sees. Include files changed and any untested cases.
+```
+
+## 4. Dial back an overbuilt pass
+
+```text
+It went too far. Keep [specific behavior or component]. Revert or disable only the unwanted additions from the last pass: [list]. Don't touch unrelated edits. Give me the plain version of [slice] first so we can judge [scale/feel/loop] without the extras. Then stop and show what still works.
+```
+
+## 5. Split a bigger build without stepping on changes
+
+```text
+You're coordinating this pass. Lock the shared interface first: [inputs, outputs, shared paths]. Give [task A] and [task B] to separate workers only if their edit boundaries don't overlap. [Integrator] owns shared files. Work toward [playable acceptance check], not a bundle of disconnected features. If the tasks can't be separated cleanly, do them serially. Don't publish, spend money, install new dependencies, or broaden permissions unless I specifically approve it. Bring me the combined test result and stop.
+```
+
+## 6. Port a shorthand command to another coding assistant
+
+Adapted from the verbal handoff in [transcript](Transcripts/X-2131635631868825607.md), not a recovered prompt.
+
+```text
+When I say “swarm this,” I mean: split this task into independent pieces and delegate only the pieces that can be worked on and checked separately. First tell me the pieces, who owns each, and who integrates them. If delegation is unavailable or the tasks share an editor or files, say so and work serially. Keep the existing approval and spending limits. Acknowledge the rule now; don’t start work until I give you a task. On the first real run, report which workers actually ran and what the combined check verified.
+```
+
+## 7. Keep the xQc-isms
+
+See the [glossary](XQC-ISMS.md) for sourced phrases and an original mock-firing prompt.
+
+## Short follow-up formula
+
+> I did **[steps]**. It did **[actual]**. I wanted **[expected]**. Keep **[invariant]**. Fix only **[slice]**. Show **[proof]**.

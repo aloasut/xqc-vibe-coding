@@ -1,0 +1,48 @@
+# How xQc prompts while vibe coding
+
+Original research notes and a practical adaptation of the Dec 9–11, 2026 streams. [PROMPTS](PROMPTS.md) is the paste-ready version; [SKILL](SKILL.md) is the reusable agent workflow. The examples below cite caption timestamps, not the streamer's hidden system prompts or files.
+
+## What to copy
+
+**Say what you’re building, say what you’re not building, and test one concrete thing.** The pace and language are informal, but the most useful requests constrain the job precisely: an extraction-shooter city, *map only*; a labeled screenshot, *layout and scale only*; a two-player test, *each player must be able to use their own plot*. This is more repeatable than an unrestricted “build the game” request.[5][6]
+
+1. **Pitch with references, then narrow the pass.** At [00:25:37](https://www.youtube.com/watch?v=tYfRXRhD23I&t=1537s), xQc describes an extraction shooter in a lively city, then asks only for the map. The next beats rule out loot and elaborate locations in favor of terrain, roads, bridges, and a few indicative buildings. In your prompt, name which property the reference conveys and explicitly defer features that don't help you test the current slice.[5]
+2. **Describe the loop out loud, in order.** At [01:08:45](https://www.youtube.com/watch?v=atwowo-Nebg&t=4125s), the plant-defense prototype goes from garage storage to planting income and defense plants, to collecting money and buying upgrades. He initially sets the tutorial aside. He later expands the same pass to waves and balancing; take the ordered verbs, not the scope creep.[6]
+3. **Turn pictures into constraints.** At [01:18:24](https://www.youtube.com/watch?v=atwowo-Nebg&t=4704s), a proposed screenshot labels grass, the waterline, the center play area, and home plots. He asks for basic land geometry first rather than interactions and decoration. At [01:20:17](https://www.youtube.com/watch?v=atwowo-Nebg&t=4817s), he adjusts plot count and then asks for a substantially larger center. For your own screenshot prompt, label every color or annotation, specify how it should be traversed, and say what must remain unchanged.[6]
+4. **Re-prompt from the actual test.** At [01:34:21](https://www.youtube.com/watch?v=atwowo-Nebg&t=5661s), he reports confusion about which house is active during playtest and asks for the spawn house to be the playable one. By [01:36:29](https://www.youtube.com/watch?v=atwowo-Nebg&t=5789s), the request is a team test: all houses should be usable, and the second player should be able to play from their own spawn. That is a concrete acceptance check, not proof the fix landed.[6]
+5. **Give a correction and preserve what works.** In the full Dec 10 Kick recording at [05:21:00](https://www.youtube.com/watch?v=DZVgSbvWzcA&t=19260s), he reacts to the layout and wants longer stretches and a road in place of the center runway. He likes the sides and explains why the middle matters: the player drives there, collects crates, and loads the car. In your prompt, explicitly pair “keep” with “change” and tell the agent the gameplay reason.[13]
+6. **Treat parallel work as optional.** In the Dec 9 full replay, at [04:30:57](https://www.twitch.tv/videos/2954257006?t=4h30m57s) and [04:31:46](https://www.twitch.tv/videos/2954257006?t=4h31m46s), xQc describes a dependency on island sizing and asks one worker not to take the editor playtest while the forest team is using it. At [06:48:37](https://www.twitch.tv/videos/2954257006?t=6h48m37s), he describes using multiple test instances to avoid waiting on one editor. These are reported workflow choices, not proof of what ran. Give workers non-overlapping tasks, assign one integrator, and use one owner for shared editor state or separate confirmed test sandboxes.[16]
+7. **Know when to cut back.** After calling one asset pass overbuilt at [01:17:49](https://www.youtube.com/watch?v=atwowo-Nebg&t=4669s), he pulls the brief back to a simple layout with fewer unwanted extras. Treat the big expenditure remarks as stream commentary, not verified billing. Tell the agent precisely which additions to remove, preserve user edits, and stop after the smallest useful build.[6]
+
+8. **Define shorthand when switching tools.** At [00:10.180–00:26.080](https://x.com/alexmichael/status/2131635631868825607), xQc describes what “swarm” means in his existing assistant workflow. At 00:26.080–00:32.420 he asks the new assistant to do the same and explicitly equates “swarm it” with using subagents. At 00:38.840–00:42.980 he restates the trigger and asks if it understood. The clip shows a verbal handoff, not that workers launched or that the rule persisted. When porting a trigger, define it in the destination's terms, state when not to use it, and verify one real run before relying on it. See [transcript](Transcripts/X-2131635631868825607.md) for the separate audio and screen notes.[20]
+
+## Short operational recipe
+
+`Reference → user actions → one slice → keep/change → run the check → next correction.`
+
+Ask for the behavior and one observable outcome, not a particular implementation unless it is a real constraint. If the agent can't run the editor or lacks a second client, require a precise repro instead of a “works” claim. Save publishing, broad grants, dependencies, and paid tool changes for explicit approval. These guardrails are recommendations, not claims that xQc used them.
+
+## What is and isn't covered
+
+- **Dec 9 primary:** [full Twitch replay](https://www.twitch.tv/videos/2954257006) and [full Kick mirror](https://www.youtube.com/watch?v=4Ze0X0S9JfU), both listed at about 9h 15m. The mirrors did not expose English captions.[12][16] The full Twitch audio was processed locally in 38 segments. The exported [transcript](Transcripts/2954257006.md) excludes machine-generated cues wholly inside verified near-silent intervals; it does not reconstruct muted audio. The early map example comes from the xQc Gaming edit.[5][16]
+- **Dec 10 primary:** [full Kick mirror](https://www.youtube.com/watch?v=DZVgSbvWzcA) and [full Twitch mirror](https://www.youtube.com/watch?v=mFH5Zwon5JM). Both caption tracks were converted to Markdown. They are simulcasts, not two independent days or twice as much distinct speech. The Twitch cap ends about 78 seconds before the listed runtime; the Kick track reaches the end by its cue metadata.[13][15][17]
+- **Coding edits:** The xQc Gaming Dec 9 and Dec 10 cuts and the Dec 11 #5 upload were captioned separately to preserve useful timestamps.[5][6][9] Two further edited clips offered English captions but returned rate-limit errors on download; their titles are indexed but not used to infer spoken behavior.[7][8]
+- **Dec 11 ongoing stream:** [original Twitch VOD in progress](https://www.twitch.tv/videos/2956082200) and [Kick channel feed](https://kick.com/api/v2/channels/xqc/videos). The new broadcast was still marked live during collection; the same-day YouTube uploads aren't verified to be edits of that live broadcast. There is no claim of complete Dec 11 coverage.[1][18][19]
+- Auto-captions can mistranscribe names and numbers, conflate chat/TTS and the streamer, or omit speech. Silent actions, typed-but-unspoken prompts, screen contents, hidden tool settings, and private skill files are not recovered. The workflow files are original adaptations.
+
+## Sources
+
+[1] https://kick.com/api/v2/channels/xqc/videos
+[5] https://www.youtube.com/watch?v=tYfRXRhD23I
+[6] https://www.youtube.com/watch?v=atwowo-Nebg
+[7] https://www.youtube.com/watch?v=8xag9P9CjBQ
+[8] https://www.youtube.com/watch?v=hchAxhGURCY
+[9] https://www.youtube.com/watch?v=fPypzNCJI0Y
+[12] https://www.youtube.com/watch?v=4Ze0X0S9JfU
+[13] https://www.youtube.com/watch?v=DZVgSbvWzcA
+[15] https://www.youtube.com/watch?v=mFH5Zwon5JM
+[16] https://www.twitch.tv/videos/2954257006
+[17] https://www.twitch.tv/videos/2955176565
+[18] https://www.twitch.tv/videos/2956082200
+[19] https://vodarchive.com/vods/xqc
+[20] https://x.com/alexmichael/status/2131635631868825607
