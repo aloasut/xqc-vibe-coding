@@ -38,6 +38,8 @@ It went too far. Keep [specific behavior or component]. Revert or disable only t
 
 ```text
 You're coordinating this pass. Lock the shared interface first: [inputs, outputs, shared paths]. Give [task A] and [task B] to separate workers only if their edit boundaries don't overlap. [Integrator] owns shared files. Work toward [playable acceptance check], not a bundle of disconnected features. If the tasks can't be separated cleanly, do them serially. Don't publish, spend money, install new dependencies, or broaden permissions unless I specifically approve it. Bring me the combined test result and stop.
+
+Keep coding workers and running game instances under separate caps: [worker limit] and [test-client limit]. Reuse idle test clients. If the machine hits the limit, run editor checks in sequence; don't spin up more instances just because I said swarm.
 ```
 
 ## 6. Port a shorthand command to another coding assistant

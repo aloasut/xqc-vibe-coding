@@ -10,6 +10,10 @@ The source material is chaotic on purpose. This glossary preserves the words and
 - **“I heard you guys were on break.”** He scolds the “car guys,” says cars and bikes are done, and reassigns them to functionality. It's an example of anthropomorphizing parallel workers as a production crew. [Car crew, 02:45:59](https://www.youtube.com/watch?v=atwowo-Nebg&t=9959s).
 - **“Make no mistakes.”** He uses it as a sign-off to the map brief. It sounds decisive but doesn't define success. At 00:49:49 it's attached to actual direction: model the map features, then review them. [Map brief, 00:49:49](https://www.youtube.com/watch?v=tYfRXRhD23I&t=2989s).
 
+- **“Mega swarm” is not “more game instances.”** On the [Dec 11 Kick mirror, 01:36:09](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=5769s), xQc still wants the swarm but says too many game instances are running and accepts slower testing. This is xQc's stated constraint, not chat's “ultra code” line or proof of what the assistant launched.
+- **“We're going cook mode.”** Matching dialogue in the [Dec 11 Kick mirror, 06:47:20](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=24440s) and the [Twitch replay, 06:47:44](https://www.twitch.tv/videos/2956082200?t=6h47m44s) places the earlier handoff clip in this broadcast. The Kick captions then mark replies as a different voice, apparently the assistant; “Understood” still does not verify dispatch or persistence.
+- **“You're fired. No, you're rehired.”** In the [Dec 11 engine-sound pass, 04:32:32](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=16352s), xQc immediately walks the joke back and asks for another sound. The actionable request is the sound change, not deletion, termination, or a rollback.
+
 ## Keep the voice, give it a job
 
 *Original adaptation, not a quotation:* “Hold it. You're fired **from this pass**. Keep the map; that lighting is cooked. Go back to the last good lighting and change only the streetlights. If I say mega swarm, split the independent checks, not the shared editor. Make no mistakes: show me the before and after from the same camera.”

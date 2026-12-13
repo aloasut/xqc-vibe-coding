@@ -42,7 +42,8 @@ The Dec 9 full replay adds an important corrective: around 04:30:57–04:31:46 h
 - **Fast feedback:** He can formulate a better requirement after walking through the output with another player. A short prompt grounded in that observation is better than a long speculative spec for a reversible prototype.[2]
 - **Unstable scope:** He sets strong exclusions, then sometimes changes direction or gives the same pass more systems. Make changes to scope explicit so the agent knows what to finish, what to defer, and what is no longer wanted.[1][2]
 - **Coordination and cost are not verified:** The sources show him talking about token usage and test contention, not actual invoices, task traces, performance measurements, or comparative success rates. Caps, ownership, and an integrated test are safeguards to add, not rules he is proven to follow.[2][4][5]
-- **The corpus has limits:** Two full-styled Dec 10 files are simulcast mirrors; edits repeat parts of stream footage and are not independent confirmation. The X clip is an excerpt with no verified parent timestamp. Captions can confuse streamer, chat/TTS and assistant, and they omit material never spoken. None of these files establishes code quality, security, or production readiness.
+- **Parallel coding and parallel testing are different decisions:** On the Dec 11 replay at [01:36:09](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=5769s), xQc keeps the swarm request but scales back the proposed number of game instances. Use that distinction to give work and tests separate limits instead of assuming more workers require more game clients.[6]
+- **The corpus has limits:** The Dec 10 replay files are simulcast mirrors; edits are not independent confirmation. The spoken handoff in the X clip matches the Dec 11 replay at [06:46:50–06:47:29](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=24410s); that identifies the passage, not the clip's exact frame boundary. Captions can confuse streamer, chat/TTS and assistant, and omit material never spoken. None of these files establishes code quality, security, or production readiness.[5][6]
 
 ## What each Markdown file is for
 
@@ -64,3 +65,4 @@ For a correction: **“I did X. It did Y. I wanted Z. Keep A. Fix only B. Show m
 [3] https://www.youtube.com/watch?v=DZVgSbvWzcA
 [4] https://www.twitch.tv/videos/2954257006
 [5] https://x.com/alexmichael/status/2131635631868825607
+[6] https://www.youtube.com/watch?v=yLdvRbVcCLs

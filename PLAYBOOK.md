@@ -16,6 +16,8 @@ Original research notes and a practical adaptation of the Dec 9–11, 2026 strea
 
 8. **Define shorthand when switching tools.** At [00:10.180–00:26.080](https://x.com/alexmichael/status/2131635631868825607), xQc describes what “swarm” means in his existing assistant workflow. At 00:26.080–00:32.420 he asks the new assistant to do the same and explicitly equates “swarm it” with using subagents. At 00:38.840–00:42.980 he restates the trigger and asks if it understood. The clip shows a verbal handoff, not that workers launched or that the rule persisted. When porting a trigger, define it in the destination's terms, state when not to use it, and verify one real run before relying on it. See [transcript](Transcripts/X-2131635631868825607.md) for the separate audio and screen notes.[20]
 
+9. **Cap test instances separately from workers.** At [01:36:09](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=5769s) on the Dec 11 Kick mirror, xQc says too many game instances are running. He still wants the swarm, but asks to use the existing instances, cut a few, and accept a slower run. This is a spoken correction, not a verified process count. In your prompt, set separate caps for coding workers and live test clients; serialize editor tests if the machine reaches its limit.[21]
+
 ## Short operational recipe
 
 `Reference → user actions → one slice → keep/change → run the check → next correction.`
@@ -27,7 +29,7 @@ Ask for the behavior and one observable outcome, not a particular implementation
 - **Dec 9 primary:** [full Twitch replay](https://www.twitch.tv/videos/2954257006) and [full Kick mirror](https://www.youtube.com/watch?v=4Ze0X0S9JfU), both listed at about 9h 15m. The mirrors did not expose English captions.[12][16] The full Twitch audio was processed locally in 38 segments. The exported [transcript](Transcripts/2954257006.md) excludes machine-generated cues wholly inside verified near-silent intervals; it does not reconstruct muted audio. The early map example comes from the xQc Gaming edit.[5][16]
 - **Dec 10 primary:** [full Kick mirror](https://www.youtube.com/watch?v=DZVgSbvWzcA) and [full Twitch mirror](https://www.youtube.com/watch?v=mFH5Zwon5JM). Both caption tracks were converted to Markdown. They are simulcasts, not two independent days or twice as much distinct speech. The Twitch cap ends about 78 seconds before the listed runtime; the Kick track reaches the end by its cue metadata.[13][15][17]
 - **Coding edits:** The xQc Gaming Dec 9 and Dec 10 cuts and the Dec 11 #5 upload were captioned separately to preserve useful timestamps.[5][6][9] Two further edited clips offered English captions but returned rate-limit errors on download; their titles are indexed but not used to infer spoken behavior.[7][8]
-- **Dec 11 ongoing stream:** [original Twitch VOD in progress](https://www.twitch.tv/videos/2956082200) and [Kick channel feed](https://kick.com/api/v2/channels/xqc/videos). The new broadcast was still marked live during collection; the same-day YouTube uploads aren't verified to be edits of that live broadcast. There is no claim of complete Dec 11 coverage.[1][18][19]
+- **Dec 11 primary:** [completed Twitch replay](https://www.twitch.tv/videos/2956082200) (`08:34:58`) and its [Kick simulcast mirror on YouTube](https://www.youtube.com/watch?v=yLdvRbVcCLs) (`08:34:41`) are one broadcast. [transcript](Transcripts/2956082200.md) uses the mirror's English automatic captions rather than trying to reconstruct Twitch's mute-labeled audio. The seek times are specific to each replay.[1][18][21]
 - Auto-captions can mistranscribe names and numbers, conflate chat/TTS and the streamer, or omit speech. Silent actions, typed-but-unspoken prompts, screen contents, hidden tool settings, and private skill files are not recovered. The workflow files are original adaptations.
 
 ## Sources
@@ -44,5 +46,5 @@ Ask for the behavior and one observable outcome, not a particular implementation
 [16] https://www.twitch.tv/videos/2954257006
 [17] https://www.twitch.tv/videos/2955176565
 [18] https://www.twitch.tv/videos/2956082200
-[19] https://vodarchive.com/vods/xqc
 [20] https://x.com/alexmichael/status/2131635631868825607
+[21] https://www.youtube.com/watch?v=yLdvRbVcCLs
