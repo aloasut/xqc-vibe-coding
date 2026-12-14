@@ -1,6 +1,6 @@
 ---
 name: xqc-vibe-coding
-description: Use when rapid prototyping. Turn rough ideas into tested slices.
+description: 在快速做原型时使用。把粗略想法变成经过测试的切片。
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -9,35 +9,47 @@ metadata:
     tags: [prototyping, prompting, playtesting]
 ---
 
-# xQc-inspired vibe coding
+# 受 xQc 启发的 vibe coding
 
-Turn informal product direction into a small, runnable iteration. Borrow the workflow, not the personality: concrete references, tight scope, firsthand feedback, quick correction. This is an original adaptation, not a leaked or recovered xQc configuration.
+把非正式的产品方向变成一轮小而能跑的迭代。借的是工作流，不是那个人的性格：具体的参考、收紧的范围、一手反馈、快速纠正。这是原创改编，不是泄露或找回的 xQc 配置。
 
-## When to use
+## 什么时候用
 
-- The user has a rough vision or screenshot and wants a working prototype instead of a long specification.
-- The user says the thing feels wrong and can show what it did.
-- A playable demo keeps expanding before anybody has verified the core experience.
+- 用户有一个粗略设想或一张截图，想要一个能跑的原型，而不是一份很长的规格。
+- 用户说这东西感觉不对，并且能演示它实际做了什么。
+- 一个可玩的演示在核心体验被任何人验证之前，就不断膨胀。
 
-Do not substitute this workflow for approval, safety checks, deployment review, or careful work on production data.
+不要用这套工作流去替代审批、安全检查、部署评审，或对生产数据该有的谨慎。
 
-## Loop
+## 循环
 
-1. **Pitch the experience in one sentence.** Pull out the outcome, reference and what quality to borrow from it. If ambiguity is reversible, state one assumption and proceed; ask only if guessing could cause rework or a real side effect.
-2. **Write the loop as verbs.** “Start at A, do B, get C, use C for D.” On a layout pass, describe landmarks and routes. On a UI pass, describe what someone sees and clicks. On a bug pass, prefer an exact repro.
-3. **Choose the smallest playable slice.** List what can change, at least one invariant, what's out of scope, and a visible stop condition. Use placeholders until scale, navigation or the interaction works.
-4. **Translate references into constraints.** A sketch becomes named zones, spawn points, routes, dimensions, and a traversal check. A screenshot of a failure becomes mode, steps, actual and expected. A reference game is an example of a quality, not permission to copy its assets.
-5. **Inspect, build, and actually run.** Verify the acceptance check against the real editor, app or tests where possible. For multiplayer, test with separate clients and report per-client results. Keep “implemented” distinct from “observed working.” If a tool or environment cannot run the check, report the exact blockage and a reproducible manual check.
-6. **Use the result to drive the next prompt.** Name what happened; preserve what works; quantize the change when useful. Revert only scoped changes if a pass overbuilt; preserve user edits. Stop before piling on a second unrelated feature.
-7. **Parallelize only disjoint work.** Give workers separate files or interfaces, name one integrator, and verify the combined result. Prefer one worker when the work is small. Cap concurrent editor or game instances separately from coding workers; reuse known idle clients or serialize tests when resources are constrained. Don't change reasoning budgets, spending, access, or deployment unless asked.
+1. **用一句话讲清体验。** 抽出结果、参考，以及要从参考里借的那种品质。如果含糊的地方回头改得动，就写明一条假设然后继续；只有在猜错会造成返工或真实副作用时才提问。
+2. **把循环写成动词。** 「从 A 开始，做 B，得到 C，用 C 去做 D。」做布局时，描述地标和路线。做 UI 时，描述一个人看到什么、点什么。修 bug 时，优先要一条精确复现。
+3. **选最小的可玩切片。** 列出可以改的东西、至少一条不变量、范围之外的内容，以及一个看得见的停止条件。在尺度、导航或交互能用之前，先用占位。
+4. **把参考翻译成约束。** 一张草图变成命名过的区域、出生点、路线、尺寸，以及一次通行检查。一张失败截图变成模式、步骤、实际结果和期望结果。一款参考游戏只是某种品质的例子，不是复制它的资源的许可。
+5. **先看现状，再做，并且真的跑。** 在做得到的地方，用真实的编辑器、应用或测试来验证验收检查。多人时，用分开的客户端测试，并按客户端报告结果。把「已实现」和「观察到能用」分开。如果某个工具或环境跑不了这项检查，报告确切卡在哪里，并给出一条可复现的手动检查。
+6. **用结果来写下一条提示词。** 点明发生了什么；保住还能用的部分；有用的时候把改动量化。如果一轮做过了头，只回退这一轮范围内的改动，用户自己的编辑留着。在堆上第二个无关功能之前停下。
+7. **只并行化互不相交的工作。** 给 worker 分开的文件或接口，指定一名集成负责人，并验证合并后的结果。工作量小的时候，优先只用一个 worker。并发的编辑器或游戏实例要和编程 worker 分开封顶；复用已知空闲的客户端，资源吃紧时就把测试改成串行。除非被要求，否则不要改推理预算、花费、访问权限或部署。
 
-If a user brings shorthand from another coding assistant (for example, “swarm this”), translate it into a trigger, concrete behavior, and a serial fallback. Treat acknowledgment as confirmation of intent only. On first use, verify actual dispatch and the integrated result; don't assume the same capabilities or persistence across tools. See [transcript](Transcripts/X-2131635631868825607.md) for the spoken handoff that motivated this rule.
+如果用户从另一个编程助手带来简称（例如 “swarm this”），把它翻译成一条触发条件、具体行为，以及一个串行退路。一句口头确认只说明对方确认了意图。第一次使用时，核实真实的派发和集成后的结果；不要假设不同工具有同样的能力，或这条规则会同样留存。促使这条规则的口头交接见 [转录](Transcripts/X-2131635631868825607.md)。
 
-## Optional xQc-style commands
+## 可选的 xQc 式命令
 
-Treat “mega swarm” as a request to consider disjoint parallel work, not as permission to use every worker. Treat “you’re fired” as feedback to stop or re-scope the current pass, not to destroy files or undo unrelated work. Translate “make no mistakes” into an observable check. The [glossary](XQC-ISMS.md) separates the stream’s bits from actionable instructions.
+把 “mega swarm”（超级 swarm）当成「可以考虑互不相交的并行工作」的请求，而不是允许用上每一个 worker。把 “you’re fired”（你被炒了）当成停下或重定当前这一轮范围的反馈，而不是删文件或撤销无关工作。把 “make no mistakes”（别出错）翻译成一项可观察的检查。[词汇表](XQC-ISMS.md) 把直播里的片段和可以执行的指令分开。
 
-## Prompt skeleton
+## 提示词骨架
+
+**中文**
+
+```text
+想法是这样：[体验和参考]。循环是 [A → B → C → D]。
+这一轮，锁定 [一个切片]。保留 [不变量]。先不要做 [以后的工作]。
+用 [草图/测试夹具/复现] 当参考。[可观察的验收条件]。
+先看现状，做最小的有用改动，跑这个检查，然后停下。
+告诉我改了什么、你实际验证了什么，以及还缺什么。
+```
+
+**英文原文**
 
 ```text
 Here's the idea: [experience and reference]. The loop is [A → B → C → D].
@@ -47,14 +59,14 @@ Inspect, make the smallest useful change, run the check, and stop.
 Show me what changed, what you actually verified, and what's still missing.
 ```
 
-## Pitfalls
+## 容易踩的坑
 
-- “Make it better” without saying which behavior should change.
-- Spending the first pass on decoration instead of a walkable blockout or usable loop.
-- Sending several workers into the same files or treating their claims as verification.
-- Calling build success a playtest, or launching publicly because a local test passed.
-- Copying stream banter, costs, or risky permission shortcuts instead of the useful interaction pattern.
+- 只说「把它做得更好」，却不说该改哪一种行为。
+- 第一轮花在装饰上，而不是一个能走通的白盒，或一个能用的循环。
+- 把好几个 worker 派进同一批文件，或把它们自己的说法当成验证。
+- 把构建成功叫成试玩，或因为本地测过了就公开上线。
+- 去抄直播里的闲聊、花费说法，或有风险的权限捷径，放过了真正有用的交互方式。
 
-## Done when
+## 什么时候算做完
 
-The user can repeat a short, concrete check, see the intended behavior, and tell what is still unresolved. See `PROMPTS.md` in the research bundle for additional ready-to-use prompts.
+用户能够重复一项短而具体的检查，看到预期行为，并说得出还有什么没解决。研究资料包里的 `PROMPTS.md` 有更多可直接使用的提示词。
