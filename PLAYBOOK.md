@@ -1,38 +1,38 @@
-# How xQc prompts while vibe coding
+# xQc 在 vibe coding 时怎么下提示词
 
-Original research notes and a practical adaptation of the Dec 9–11, 2026 streams. [PROMPTS](PROMPTS.md) is the paste-ready version; [SKILL](SKILL.md) is the reusable agent workflow. The examples below cite caption timestamps, not the streamer's hidden system prompts or files.
+原创研究笔记，以及对 2026 年 12 月 9–11 日直播的一份可操作改编。[PROMPTS](PROMPTS.md) 是可以直接粘贴的版本；[SKILL](SKILL.md) 是可复用的 Agent 工作流。下面的例子引用的是字幕时间戳，不是主播隐藏的系统提示词或文件。
 
-## What to copy
+## 值得照做的部分
 
-**Say what you’re building, say what you’re not building, and test one concrete thing.** The pace and language are informal, but the most useful requests constrain the job precisely: an extraction-shooter city, *map only*; a labeled screenshot, *layout and scale only*; a two-player test, *each player must be able to use their own plot*. This is more repeatable than an unrestricted “build the game” request.[5][6]
+**说清楚你在做什么，说清楚你不在做什么，并测试一件具体的事。** 节奏和用词都很随便，但最有用的那些请求把任务卡得很准：一座撤离射击的城市，*只要地图*；一张标好的截图，*只要布局和尺度*；一次双人测试，*每个玩家都必须能用自己的地块*。这比一句不加限制的「把游戏做出来」更能重复。[5][6]
 
-1. **Pitch with references, then narrow the pass.** At [00:25:37](https://www.youtube.com/watch?v=tYfRXRhD23I&t=1537s), xQc describes an extraction shooter in a lively city, then asks only for the map. The next beats rule out loot and elaborate locations in favor of terrain, roads, bridges, and a few indicative buildings. In your prompt, name which property the reference conveys and explicitly defer features that don't help you test the current slice.[5]
-2. **Describe the loop out loud, in order.** At [01:08:45](https://www.youtube.com/watch?v=atwowo-Nebg&t=4125s), the plant-defense prototype goes from garage storage to planting income and defense plants, to collecting money and buying upgrades. He initially sets the tutorial aside. He later expands the same pass to waves and balancing; take the ordered verbs, not the scope creep.[6]
-3. **Turn pictures into constraints.** At [01:18:24](https://www.youtube.com/watch?v=atwowo-Nebg&t=4704s), a proposed screenshot labels grass, the waterline, the center play area, and home plots. He asks for basic land geometry first rather than interactions and decoration. At [01:20:17](https://www.youtube.com/watch?v=atwowo-Nebg&t=4817s), he adjusts plot count and then asks for a substantially larger center. For your own screenshot prompt, label every color or annotation, specify how it should be traversed, and say what must remain unchanged.[6]
-4. **Re-prompt from the actual test.** At [01:34:21](https://www.youtube.com/watch?v=atwowo-Nebg&t=5661s), he reports confusion about which house is active during playtest and asks for the spawn house to be the playable one. By [01:36:29](https://www.youtube.com/watch?v=atwowo-Nebg&t=5789s), the request is a team test: all houses should be usable, and the second player should be able to play from their own spawn. That is a concrete acceptance check, not proof the fix landed.[6]
-5. **Give a correction and preserve what works.** In the full Dec 10 Kick recording at [05:21:00](https://www.youtube.com/watch?v=DZVgSbvWzcA&t=19260s), he reacts to the layout and wants longer stretches and a road in place of the center runway. He likes the sides and explains why the middle matters: the player drives there, collects crates, and loads the car. In your prompt, explicitly pair “keep” with “change” and tell the agent the gameplay reason.[13]
-6. **Treat parallel work as optional.** In the Dec 9 full replay, at [04:30:57](https://www.twitch.tv/videos/2954257006?t=4h30m57s) and [04:31:46](https://www.twitch.tv/videos/2954257006?t=4h31m46s), xQc describes a dependency on island sizing and asks one worker not to take the editor playtest while the forest team is using it. At [06:48:37](https://www.twitch.tv/videos/2954257006?t=6h48m37s), he describes using multiple test instances to avoid waiting on one editor. These are reported workflow choices, not proof of what ran. Give workers non-overlapping tasks, assign one integrator, and use one owner for shared editor state or separate confirmed test sandboxes.[16]
-7. **Know when to cut back.** After calling one asset pass overbuilt at [01:17:49](https://www.youtube.com/watch?v=atwowo-Nebg&t=4669s), he pulls the brief back to a simple layout with fewer unwanted extras. Treat the big expenditure remarks as stream commentary, not verified billing. Tell the agent precisely which additions to remove, preserve user edits, and stop after the smallest useful build.[6]
+1. **先用参考来提案，再把这一轮收窄。** 在 [00:25:37](https://www.youtube.com/watch?v=tYfRXRhD23I&t=1537s)，xQc 描述一座热闹城市里的撤离射击，然后只要地图。接下来几段要求排除了战利品和复杂地点，改为地形、道路、桥，以及几栋示意性的建筑。在你的提示词里，写明这个参考要传达的是哪一种特质，并把对验证当前切片没有帮助的功能明确往后放。[5]
+2. **把循环按顺序说出来。** 在 [01:08:45](https://www.youtube.com/watch?v=atwowo-Nebg&t=4125s)，植物防守原型从车库储物，到种下能赚钱的植物和用来防守的植物，再到收钱、买升级。他一开始把教程放到一边。后来又把同一轮扩大到波次和数值平衡。要学的是那些按顺序的动词；扩进去的部分是范围蔓延。[6]
+3. **把图片变成约束。** 在 [01:18:24](https://www.youtube.com/watch?v=atwowo-Nebg&t=4704s)，一张拟采用的截图标出了草地、水岸线、中央游玩区和家园地块。他要求先做基本地形几何，交互和装饰先不做。在 [01:20:17](https://www.youtube.com/watch?v=atwowo-Nebg&t=4817s)，他调整了地块数量，然后要求把中央区域明显做大。你自己的截图提示词里，标出每一种颜色或批注，说明应该怎么走过去，并写明什么必须保持不变。[6]
+4. **根据真实测试重写提示词。** 在 [01:34:21](https://www.youtube.com/watch?v=atwowo-Nebg&t=5661s)，他表示试玩时分不清哪栋房子是激活的，并要求出生的那栋就是可玩的那栋。到 [01:36:29](https://www.youtube.com/watch?v=atwowo-Nebg&t=5789s)，请求变成一次组队测试：所有房子都应该能用，第二名玩家应该能从自己的出生点玩。这是一条具体的验收检查，并不能证明修复已经落地。[6]
+5. **给出纠正，并保住还能用的部分。** 在 12 月 10 日 Kick 完整录像的 [05:21:00](https://www.youtube.com/watch?v=DZVgSbvWzcA&t=19260s)，他对布局作出反应，希望有更长的路段，并用一条路替换中间的跑道。他喜欢两侧，并解释中间为什么重要：玩家在那里开车、捡货箱、把东西装上车。在提示词里，把「保留」和「修改」明确配成对，并告诉 Agent 玩法上的理由。[13]
+6. **把并行工作当成可选项。** 在 12 月 9 日完整回放的 [04:30:57](https://www.twitch.tv/videos/2954257006?t=4h30m57s) 和 [04:31:46](https://www.twitch.tv/videos/2954257006?t=4h31m46s)，xQc 描述了对岛屿尺寸的依赖，并要求一个 worker 在森林组使用编辑器试玩时不要去占用它。在 [06:48:37](https://www.twitch.tv/videos/2954257006?t=6h48m37s)，他描述用多个测试实例，避免大家等同一个编辑器。这些是他说出来的工作流选择，不是实际跑过什么的证明。给 worker 分配互不重叠的任务，指定一名集成负责人；共享的编辑器状态只留一个所有者，或者使用各自独立、已经确认过的测试沙盒。[16]
+7. **知道什么时候往回收。** 他在 [01:17:49](https://www.youtube.com/watch?v=atwowo-Nebg&t=4669s) 把一轮资源工作称为做过了头，随后把简报收回来，只要一个简单布局，少要那些不想要的附加内容。那些大额花费的话，按直播上的评论来听，不要当成已核实的账单。明确告诉 Agent 要去掉哪些添加，保住用户自己的修改，并在最小可用的那一版之后停下。[6]
 
-8. **Define shorthand when switching tools.** At [00:10.180–00:26.080](https://x.com/alexmichael/status/2131635631868825607), xQc describes what “swarm” means in his existing assistant workflow. At 00:26.080–00:32.420 he asks the new assistant to do the same and explicitly equates “swarm it” with using subagents. At 00:38.840–00:42.980 he restates the trigger and asks if it understood. The clip shows a verbal handoff, not that workers launched or that the rule persisted. When porting a trigger, define it in the destination's terms, state when not to use it, and verify one real run before relying on it. See [transcript](Transcripts/X-2131635631868825607.md) for the separate audio and screen notes.[20]
+8. **换工具时把简称定义清楚。** 在 [00:10.180–00:26.080](https://x.com/alexmichael/status/2131635631868825607)，xQc 描述 “swarm” 在他现有助手工作流里是什么意思。在 00:26.080–00:32.420，他要求新助手照做，并明确把 “swarm it” 等同于使用子代理。在 00:38.840–00:42.980，他重述触发条件，并问它听懂没有。这段片段展示的是一次口头交接，并没有表明 worker 已启动，或这条规则留了下来。迁移一个触发词时，用目标工具自己的说法把它定义清楚，写明什么时候不要用，并在依赖它之前先核实一次真实运行。分开的音频笔记和画面笔记见 [转录](Transcripts/X-2131635631868825607.md)。[20]
 
-9. **Cap test instances separately from workers.** At [01:36:09](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=5769s) on the Dec 11 Kick mirror, xQc says too many game instances are running. He still wants the swarm, but asks to use the existing instances, cut a few, and accept a slower run. This is a spoken correction, not a verified process count. In your prompt, set separate caps for coding workers and live test clients; serialize editor tests if the machine reaches its limit.[21]
+9. **测试实例和 worker 分开封顶。** 在 12 月 11 日 Kick 镜像的 [01:36:09](https://www.youtube.com/watch?v=yLdvRbVcCLs&t=5769s)，xQc 说游戏实例开得太多。他仍然要 swarm，但要求用现有实例，砍掉几个，并接受跑得更慢。这是口头上的纠正，不是已核实的进程数量。在提示词里，给编程 worker 和正在跑的测试客户端分别设上限；机器到顶时，把编辑器测试改成串行。[21]
 
-## Short operational recipe
+## 简短操作配方
 
-`Reference → user actions → one slice → keep/change → run the check → next correction.`
+`参考 → 用户动作 → 一个切片 → 保留/修改 → 跑检查 → 下一次纠正。`
 
-Ask for the behavior and one observable outcome, not a particular implementation unless it is a real constraint. If the agent can't run the editor or lacks a second client, require a precise repro instead of a “works” claim. Save publishing, broad grants, dependencies, and paid tool changes for explicit approval. These guardrails are recommendations, not claims that xQc used them.
+要求的是行为和一项可观察的结果；只有在实现方式本身是真正的约束时，才去指定实现。如果 Agent 跑不了编辑器，或没有第二个客户端，就要求精确的复现步骤，而不是一句「能用」。发布、宽泛授权、新依赖，以及付费工具的变更，都留到明确批准之后。这些护栏是建议，不是在说 xQc 用过它们。
 
-## What is and isn't covered
+## 覆盖范围
 
-- **Dec 9 primary:** [full Twitch replay](https://www.twitch.tv/videos/2954257006) and [full Kick mirror](https://www.youtube.com/watch?v=4Ze0X0S9JfU), both listed at about 9h 15m. The mirrors did not expose English captions.[12][16] The full Twitch audio was processed locally in 38 segments. The exported [transcript](Transcripts/2954257006.md) excludes machine-generated cues wholly inside verified near-silent intervals; it does not reconstruct muted audio. The early map example comes from the xQc Gaming edit.[5][16]
-- **Dec 10 primary:** [full Kick mirror](https://www.youtube.com/watch?v=DZVgSbvWzcA) and [full Twitch mirror](https://www.youtube.com/watch?v=mFH5Zwon5JM). Both caption tracks were converted to Markdown. They are simulcasts, not two independent days or twice as much distinct speech. The Twitch cap ends about 78 seconds before the listed runtime; the Kick track reaches the end by its cue metadata.[13][15][17]
-- **Coding edits:** The xQc Gaming Dec 9 and Dec 10 cuts and the Dec 11 #5 upload were captioned separately to preserve useful timestamps.[5][6][9] Two further edited clips offered English captions but returned rate-limit errors on download; their titles are indexed but not used to infer spoken behavior.[7][8]
-- **Dec 11 primary:** [completed Twitch replay](https://www.twitch.tv/videos/2956082200) (`08:34:58`) and its [Kick simulcast mirror on YouTube](https://www.youtube.com/watch?v=yLdvRbVcCLs) (`08:34:41`) are one broadcast. [transcript](Transcripts/2956082200.md) uses the mirror's English automatic captions rather than trying to reconstruct Twitch's mute-labeled audio. The seek times are specific to each replay.[1][18][21]
-- Auto-captions can mistranscribe names and numbers, conflate chat/TTS and the streamer, or omit speech. Silent actions, typed-but-unspoken prompts, screen contents, hidden tool settings, and private skill files are not recovered. The workflow files are original adaptations.
+- **12 月 9 日，主要来源：** [Twitch 完整回放](https://www.twitch.tv/videos/2954257006) 和 [Kick 完整镜像](https://www.youtube.com/watch?v=4Ze0X0S9JfU)，列出的时长都约为 9 小时 15 分。这些镜像没有提供英文字幕。[12][16] 完整的 Twitch 音频在本地分成 38 段处理。导出的 [转录](Transcripts/2954257006.md) 排除了完全落在已核实近静音区间内的机器生成字幕条；它不会把被静音的音频重建出来。较早的地图例子来自 xQc Gaming 的剪辑版。[5][16]
+- **12 月 10 日，主要来源：** [Kick 完整镜像](https://www.youtube.com/watch?v=DZVgSbvWzcA) 和 [Twitch 完整镜像](https://www.youtube.com/watch?v=mFH5Zwon5JM)。两条字幕轨都转成了 Markdown。它们是同一次联播，不是两个独立日期，也不是两倍的不同发言。Twitch 字幕在列出的时长之前大约 78 秒结束；Kick 轨按字幕条的元数据走到了结尾。[13][15][17]
+- **编程剪辑：** xQc Gaming 的 12 月 9 日、12 月 10 日剪辑，以及 12 月 11 日的 #5 上传，是分开提取字幕的，以便保留有用的时间戳。[5][6][9] 另外两条剪辑提供了英文字幕，但下载时返回了速率限制错误；它们的标题被编入索引，但没有用来推断他的口头行为。[7][8]
+- **12 月 11 日，主要来源：** [已结束的 Twitch 回放](https://www.twitch.tv/videos/2956082200)（`08:34:58`）和它在 YouTube 上的 [Kick 联播镜像](https://www.youtube.com/watch?v=yLdvRbVcCLs)（`08:34:41`）是同一次直播。[转录](Transcripts/2956082200.md) 用的是镜像的英文自动字幕，而不是去重建 Twitch 上标成静音的音频。跳转时间各自属于对应的那条回放。[1][18][21]
+- 自动字幕可能把名字和数字听错，把聊天/TTS 和主播混在一起，或漏掉语音。没有出声的操作、打了但没说出口的提示词、画面内容、隐藏的工具设置，以及私有 skill 文件，都没有被还原回来。这几份工作流文件是原创改编。
 
-## Sources
+## 来源
 
 [1] https://kick.com/api/v2/channels/xqc/videos
 [5] https://www.youtube.com/watch?v=tYfRXRhD23I
